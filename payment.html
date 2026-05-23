@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment — YeahBus</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body class="bg-soft">
+
+<nav class="yb-nav"><div class="container d-flex align-items-center py-3">
+  <a class="yb-logo me-auto" href="index.html"><span class="yb-logo-mark">Y</span>YeahBus</a>
+  <a class="btn btn-light" href="javascript:history.back()"><i class="bi bi-arrow-left me-1"></i>Back</a>
+</div></nav>
+
+<div class="container py-4">
+  <h3 class="mb-4">Choose Payment Method</h3>
+  <form id="paymentForm">
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="yb-card mb-3">
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <button type="button" data-pay-tab="upi" class="btn btn-primary active"><i class="bi bi-phone me-1"></i>UPI</button>
+            <button type="button" data-pay-tab="card" class="btn btn-light"><i class="bi bi-credit-card me-1"></i>Card</button>
+            <button type="button" data-pay-tab="wallet" class="btn btn-light"><i class="bi bi-wallet2 me-1"></i>Wallets</button>
+            <button type="button" data-pay-tab="net" class="btn btn-light"><i class="bi bi-bank me-1"></i>Net Banking</button>
+          </div>
+
+          <div id="pane-upi" class="pay-pane">
+            <label class="form-label">Enter UPI ID</label>
+            <input class="form-control" placeholder="yourname@upi" required>
+            <div class="d-flex gap-2 mt-3 flex-wrap">
+              <span class="pill">GPay</span><span class="pill">PhonePe</span><span class="pill">Paytm</span><span class="pill">BHIM</span>
+            </div>
+          </div>
+          <div id="pane-card" class="pay-pane" style="display:none">
+            <div class="row g-3">
+              <div class="col-12"><label class="form-label">Card Number</label><input class="form-control" placeholder="1234 5678 9012 3456"></div>
+              <div class="col-md-6"><label class="form-label">Expiry</label><input class="form-control" placeholder="MM / YY"></div>
+              <div class="col-md-6"><label class="form-label">CVV</label><input class="form-control" placeholder="•••"></div>
+              <div class="col-12"><label class="form-label">Name on Card</label><input class="form-control"></div>
+            </div>
+          </div>
+          <div id="pane-wallet" class="pay-pane" style="display:none">
+            <div class="row g-3">
+              <div class="col-6 col-md-3"><div class="yb-card text-center" style="cursor:pointer"><i class="bi bi-wallet2 fs-2 text-orange"></i><div class="mt-2 fw-bold">Paytm</div></div></div>
+              <div class="col-6 col-md-3"><div class="yb-card text-center" style="cursor:pointer"><i class="bi bi-wallet2 fs-2 text-orange"></i><div class="mt-2 fw-bold">Amazon Pay</div></div></div>
+              <div class="col-6 col-md-3"><div class="yb-card text-center" style="cursor:pointer"><i class="bi bi-wallet2 fs-2 text-orange"></i><div class="mt-2 fw-bold">Mobikwik</div></div></div>
+              <div class="col-6 col-md-3"><div class="yb-card text-center" style="cursor:pointer"><i class="bi bi-wallet2 fs-2 text-orange"></i><div class="mt-2 fw-bold">Freecharge</div></div></div>
+            </div>
+          </div>
+          <div id="pane-net" class="pay-pane" style="display:none">
+            <select class="form-select"><option>Select Bank</option><option>HDFC Bank</option><option>ICICI Bank</option><option>SBI</option><option>Axis Bank</option><option>Kotak Mahindra</option></select>
+          </div>
+        </div>
+
+        <div class="note"><i class="bi bi-shield-check me-1"></i>Your payment is secured with 256-bit SSL encryption. We never store your card details.</div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="summary">
+          <h5>Final Amount</h5>
+          <div class="row-line"><span>Sub-total</span><span id="payTotal">₹898</span></div>
+          <div class="row-line"><span>Coupon</span><span class="text-success">— ₹50</span></div>
+          <div class="row-line total"><span>You Pay</span><span>₹848</span></div>
+          <button type="submit" class="btn btn-primary w-100 mt-3"><i class="bi bi-lock-fill me-1"></i>Pay Securely</button>
+          <div class="text-center mt-2"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/200px-Visa.svg.png" height="20" alt="Visa"> <span class="mx-2">·</span> <strong>Razorpay</strong> · <strong>Stripe</strong></div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<button id="aiFab" class="ai-fab"><i class="bi bi-stars"></i></button>
+<aside id="aiPanel" class="ai-panel">
+  <header><div class="avatar"><i class="bi bi-robot"></i></div><div class="flex-grow-1"><div class="fw-bold">YeahBus AI</div></div><button id="aiClose" class="btn btn-sm text-white" style="background:rgba(255,255,255,.2)"><i class="bi bi-x-lg"></i></button></header>
+  <div id="aiBody" class="ai-body"><div class="ai-msg bot">Use code <b>YEAH50</b> for ₹50 off your first booking!</div></div>
+  <form id="aiForm" class="ai-input"><input id="aiInput" placeholder="Ask anything..." autocomplete="off"><button type="submit"><i class="bi bi-send-fill"></i></button></form>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/data.js"></script><script src="assets/js/main.js"></script>
+</body></html>
